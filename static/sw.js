@@ -3,8 +3,8 @@
  * Provides offline caching and improved performance
  */
 
-const CACHE_NAME = 'niko-ai-cache-v3';
-const STATIC_CACHE_NAME = 'niko-ai-static-v3';
+const CACHE_NAME = 'niko-ai-cache-v5';
+const STATIC_CACHE_NAME = 'niko-ai-static-v5';
 
 // Static assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -12,8 +12,11 @@ const STATIC_ASSETS = [
     '/index.html',
     '/login.html',
     '/signup.html',
+    '/verify.html',
     '/niko-icon.png',
+    '/tokens.css',
     '/style.css',
+    '/auth.css',
     '/script.js',
     // External CDN resources for Prism.js
     'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css',
@@ -30,6 +33,7 @@ const STATIC_ASSETS = [
 
 // API endpoints that should never be cached
 const NO_CACHE_PATTERNS = [
+    '/api/',
     '/chat',
     '/login',
     '/logout',

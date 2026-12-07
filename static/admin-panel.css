@@ -1,351 +1,270 @@
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
-
-/* JS şablonlarında kullanılan isimler korunur */
-:root {
-  --adm-font: "Plus Jakarta Sans", system-ui, sans-serif;
-  --adm-display: "Syne", var(--adm-font);
-  --adm-mono: "JetBrains Mono", ui-monospace, monospace;
-  --adm-bg: #030712;
-  --adm-surface: rgba(10, 16, 32, 0.55);
-  --adm-elevated: rgba(13, 22, 48, 0.75);
-  --adm-border: rgba(0, 212, 255, 0.12);
-  --adm-border-strong: rgba(0, 212, 255, 0.28);
-  --adm-cyan: #00d4ff;
-  --adm-cyan-dim: rgba(0, 212, 255, 0.65);
-  --adm-grad: linear-gradient(135deg, #00c6ff 0%, #0072ff 55%, #0050cc 100%);
-  --adm-text: #f0f6fc;
-  --adm-muted: #94a3b8;
-  --adm-subtle: #64748b;
-  --adm-radius-lg: 22px;
-  --adm-radius-md: 14px;
-  --adm-radius-sm: 10px;
-  --adm-glow: 0 0 48px rgba(0, 212, 255, 0.12);
-  --adm-row-hover: rgba(0, 212, 255, 0.06);
-  --adm-danger: #f87171;
-  --error: #f87171;
-}
-
-.admin-scope .loading-state-msg,
-.admin-scope .empty-state-msg {
-  font-family: var(--adm-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--adm-muted);
-  margin: 0;
-}
-
-.admin-scope .empty-state-msg {
-  color: var(--adm-subtle);
-}
-
-.admin-scope .admin-modal .auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.admin-scope .admin-modal #formError.error-message {
-  border-radius: var(--adm-radius-sm);
-  font-size: 0.85rem;
-}
+/* ============================================================
+   Niko — Yönetici paneli
+   "Mürekkep & Kâğıt" diline ait tek dosya. Tokenlar: tokens.css
+   ============================================================ */
 
 .admin-scope {
-  font-family: var(--adm-font);
-  color: var(--adm-text);
-  background: var(--adm-bg);
   min-height: 100dvh;
-  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
 }
 
-.admin-scope::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 55% at 15% -10%, rgba(0, 198, 255, 0.16) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(0, 82, 204, 0.2) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 60%, rgba(0, 114, 255, 0.05) 0%, transparent 45%);
+.admin-scope .hidden {
+  display: none !important;
 }
 
 .admin-scope .admin-container {
   max-width: 1320px;
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2rem);
-  padding-left: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-left, 0px));
-  padding-right: max(clamp(1rem, 3vw, 2rem), env(safe-area-inset-right, 0px));
-  padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+  padding: clamp(16px, 3vw, 32px);
+  padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right, 0px));
+  padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
 }
 
-/* ── Üst bar ── */
+/* ── Üst bar ─────────────────────────────────────────────── */
+
 .admin-scope .admin-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-  padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
-  background: linear-gradient(165deg, rgba(14, 22, 48, 0.85) 0%, rgba(6, 11, 24, 0.92) 100%);
-  border: 1px solid var(--adm-border);
-  border-radius: var(--adm-radius-lg);
-  box-shadow:
-    var(--adm-glow),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 24px 48px rgba(0, 0, 0, 0.45);
-  position: relative;
-  overflow: hidden;
-}
-
-.admin-scope .admin-header::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.5), transparent);
-  opacity: 0.85;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-scope .admin-title {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  position: relative;
-  z-index: 1;
+  gap: 14px;
   min-width: 0;
 }
 
 .admin-scope .admin-logo-badge {
   width: 52px;
   height: 52px;
-  flex-shrink: 0;
-  border-radius: 16px;
-  padding: 0;
-  background: linear-gradient(168deg, rgba(22, 38, 72, 0.95) 0%, rgba(3, 6, 14, 1) 100%);
-  border: 1px solid rgba(0, 220, 255, 0.42);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.55) inset,
-    0 1px 0 rgba(255, 255, 255, 0.1) inset,
-    0 0 28px rgba(0, 212, 255, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.admin-scope .admin-logo-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.45));
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--cobalt);
+  font-family: var(--font-ui);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .admin-scope .admin-title-text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 4px;
   min-width: 0;
 }
 
 .admin-scope .admin-eyebrow {
-  font-family: var(--adm-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--adm-cyan-dim);
 }
 
-.admin-scope .admin-title h1,
-.admin-scope h1.admin-heading {
-  font-family: var(--adm-display);
-  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+.admin-scope .admin-title h1 {
   margin: 0;
-  background: linear-gradient(135deg, #fff 0%, var(--adm-cyan) 45%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
 }
 
 .admin-scope .admin-subtitle-tag {
-  font-family: var(--adm-mono);
-  font-size: 0.62rem;
-  color: rgba(148, 163, 184, 0.85);
-  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
 .admin-scope .admin-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  position: relative;
-  z-index: 1;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Butonlar — style.css .btn ile çakışmayı önlemek için kapsül */
+.admin-scope .admin-theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.admin-scope .admin-theme-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.admin-scope .admin-theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-scope .admin-theme-toggle .icon-sun,
+html[data-theme="light"] .admin-scope .admin-theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .admin-scope .admin-theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .admin-scope .admin-theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ── Butonlar ────────────────────────────────────────────── */
+
 .admin-scope .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: var(--adm-radius-md);
-  font-family: var(--adm-font) !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  cursor: pointer;
-  border: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.006em;
   white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .admin-scope .btn svg {
   flex-shrink: 0;
-  opacity: 0.95;
 }
 
 .admin-scope .btn-primary {
-  background: var(--adm-grad) !important;
-  color: #fff !important;
-  box-shadow: 0 4px 22px rgba(0, 114, 255, 0.38) !important;
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .admin-scope .btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 8px 28px rgba(0, 114, 255, 0.48) !important;
+  background: var(--accent-fill-hover);
 }
 
 .admin-scope .btn-secondary {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: var(--adm-muted) !important;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
 }
 
 .admin-scope .btn-secondary:hover {
-  background: rgba(0, 212, 255, 0.08) !important;
-  border-color: var(--adm-border-strong) !important;
-  color: #fff !important;
-  transform: translateY(-1px);
-}
-
-.admin-scope .btn-sm {
-  padding: 0.45rem 0.75rem !important;
-  font-size: 0.74rem !important;
-  border-radius: var(--adm-radius-sm) !important;
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .admin-scope .btn-danger {
-  background: rgba(248, 113, 113, 0.1) !important;
-  border: 1px solid rgba(248, 113, 113, 0.28) !important;
-  color: #fecaca !important;
+  border-color: transparent;
+  background: var(--red-soft);
+  color: var(--red-ink);
 }
 
 .admin-scope .btn-danger:hover {
-  background: rgba(248, 113, 113, 0.18) !important;
-  transform: translateY(-1px);
+  border-color: var(--red);
 }
 
-/* ── İstatistikler ── */
+.admin-scope .btn-sm {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+/* ── İstatistikler ───────────────────────────────────────── */
+
 .admin-scope .stats-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.65rem, 2vw, 1rem);
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .admin-scope .stat-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 1.25rem;
-  background: var(--adm-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--adm-border);
-  border-radius: var(--adm-radius-lg);
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.admin-scope .stat-card::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--adm-grad);
-  opacity: 0.35;
-}
-
-.admin-scope .stat-card:hover {
-  border-color: var(--adm-border-strong);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  min-width: 0;
 }
 
 .admin-scope .stat-icon {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.18);
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--cobalt);
 }
 
-.admin-scope .stat-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
+.admin-scope .stat-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .admin-scope .stat-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 5px;
   min-width: 0;
 }
 
 .admin-scope .stat-value {
-  font-family: var(--adm-mono);
-  font-size: clamp(1.35rem, 3vw, 1.65rem);
-  font-weight: 700;
-  color: #fff;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .admin-scope .stat-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--adm-subtle);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
-/* ── Ana panel ── */
+/* ── Ana panel ───────────────────────────────────────────── */
+
 .admin-scope .admin-data {
-  background: linear-gradient(165deg, rgba(10, 16, 35, 0.55) 0%, rgba(6, 11, 22, 0.75) 100%);
-  border: 1px solid var(--adm-border);
-  border-radius: var(--adm-radius-lg);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), var(--adm-glow);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -354,111 +273,89 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(0, 0, 0, 0.2);
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-scope .data-toolbar-title {
-  font-family: var(--adm-display);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: rgba(226, 232, 240, 0.95);
   margin: 0;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .admin-scope .table-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .admin-scope .controls-left {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 12px;
 }
 
 .admin-scope .controls-label {
-  font-family: var(--adm-mono);
-  font-size: 0.58rem;
-  color: var(--adm-subtle);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
 }
 
 .admin-scope .filter-group {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 6px;
 }
 
 .admin-scope .filter-group label {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--adm-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .admin-scope .filter-group select {
-  padding: 0.5rem 2rem 0.5rem 0.75rem;
-  min-height: 40px;
-  background: rgba(6, 11, 24, 0.85) !important;
-  border: 1px solid rgba(0, 212, 255, 0.15) !important;
-  border-radius: var(--adm-radius-sm) !important;
-  color: var(--adm-text) !important;
-  font-family: var(--adm-font) !important;
-  font-size: 0.8rem !important;
-  font-weight: 600 !important;
+  min-height: 34px;
+  padding: 5px 28px 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2363676f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
-  outline: none;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300d4ff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 10px center !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.admin-scope .filter-group select:hover,
-.admin-scope .filter-group select:focus {
-  border-color: rgba(0, 212, 255, 0.45) !important;
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+.admin-scope .filter-group select:hover {
+  border-color: var(--line-strong);
 }
 
-/* ── Tablo ── */
+.admin-scope .filter-group select:focus-visible {
+  border-color: var(--cobalt);
+}
+
+/* ── Tablo ───────────────────────────────────────────────── */
+
 .admin-scope .users-table-container {
   position: relative;
   min-height: 220px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-}
-
-/* Premium Dark Scrollbar for table horizontal scrolling */
-.admin-scope .users-table-container::-webkit-scrollbar {
-  height: 6px;
-}
-.admin-scope .users-table-container::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
-  border-radius: 3px;
-}
-.admin-scope .users-table-container::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.18);
-  border-radius: 3px;
-  border: 1px solid rgba(0, 212, 255, 0.05);
-}
-.admin-scope .users-table-container::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.35);
-  box-shadow: 0 0 6px rgba(0, 212, 255, 0.3);
 }
 
 .admin-scope .loading-state:not(.hidden) {
@@ -469,58 +366,54 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
-  background: rgba(3, 7, 18, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  gap: 12px;
+  padding: 32px;
+  background: var(--surface);
 }
 
 .admin-scope .users-table {
   width: 100%;
-  min-width: 1080px;
+  min-width: 1040px;
   border-collapse: collapse;
 }
 
-.admin-scope .users-table thead {
-  background: rgba(0, 212, 255, 0.05);
-}
-
 .admin-scope .users-table th {
-  padding: 0.85rem 1.1rem;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-align: left;
-  font-family: var(--adm-mono) !important;
-  font-size: 0.62rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
   text-transform: uppercase;
-  color: var(--adm-cyan-dim) !important;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.12);
   white-space: nowrap;
 }
 
-.admin-scope .users-table th:first-child {
-  padding-left: 1.35rem;
+.admin-scope .users-table th:first-child,
+.admin-scope .users-table td:first-child {
+  padding-left: 20px;
+}
+
+.admin-scope .users-table th:last-child,
+.admin-scope .users-table td:last-child {
+  padding-right: 20px;
 }
 
 .admin-scope .users-table td {
-  padding: 0.9rem 1.1rem;
-  font-size: 0.875rem;
-  color: rgba(226, 232, 240, 0.88);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
   vertical-align: middle;
 }
 
-.admin-scope .users-table td:first-child {
-  padding-left: 1.35rem;
-}
-
 .admin-scope .users-table tbody tr {
-  transition: background 0.18s ease;
+  transition: background var(--dur-fast) var(--ease);
 }
 
 .admin-scope .users-table tbody tr:hover td {
-  background: var(--adm-row-hover) !important;
-  color: #fff !important;
+  background: var(--surface-2);
 }
 
 .admin-scope .users-table tbody tr:last-child td {
@@ -530,218 +423,210 @@
 .admin-scope .user-cell {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 10px;
+  min-width: 0;
 }
 
 .admin-scope .user-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(145deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 114, 255, 0.1) 100%);
-  border: 1px solid rgba(0, 212, 255, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--adm-mono);
-  font-size: 0.72rem;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--cobalt);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--adm-cyan);
-  flex-shrink: 0;
+  letter-spacing: -0.02em;
 }
 
 .admin-scope .user-name {
-  font-weight: 700;
-  color: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
+
+.admin-scope .cell-date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.admin-scope .cell-empty {
+  color: var(--muted);
+}
+
+/* ── Rozetler ────────────────────────────────────────────── */
 
 .admin-scope .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 8px;
-  font-family: var(--adm-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--r-xs);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  position: relative;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.admin-scope .badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .admin-scope .badge-admin {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 114, 255, 0.05) 100%) !important;
-  color: #00f0ff !important;
-  border: 1px solid rgba(0, 212, 255, 0.35) !important;
-  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.admin-scope .badge-admin::before {
-  background: #00f0ff;
-  box-shadow: 0 0 8px #00f0ff, 0 0 16px #00f0ff;
-  animation: badgePulseCyan 2s infinite ease-in-out;
+  background: var(--cobalt-soft);
+  color: var(--cobalt-ink);
 }
 
 .admin-scope .badge-user {
-  background: rgba(255, 255, 255, 0.03) !important;
-  color: #94a3b8 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--muted);
 }
 
-.admin-scope .badge-user::before {
-  background: #64748b;
-  box-shadow: 0 0 4px rgba(100, 116, 139, 0.5);
+.admin-scope .badge-ready {
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
-@keyframes badgePulseCyan {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-    box-shadow: 0 0 12px #00f0ff, 0 0 24px #00f0ff;
-  }
+.admin-scope .badge-quota-exceeded {
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
-/* ── Şifre Hücresi Tasarımı ── */
+.admin-scope .badge-invalid,
+.admin-scope .badge-error {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+/* ── Şifre hücresi ───────────────────────────────────────── */
+
 .admin-scope .pw-wrapper {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 6px;
 }
 
 .admin-scope .pw-badge {
-  background: rgba(10, 16, 32, 0.45) !important;
-  border: 1px solid rgba(0, 212, 255, 0.14) !important;
-  padding: 0.4rem 0.75rem;
-  border-radius: 8px;
-  font-family: var(--adm-mono) !important;
-  font-size: 0.78rem !important;
-  color: rgba(0, 212, 255, 0.65) !important;
-  letter-spacing: 0.08em;
-  min-width: 90px;
+  min-width: 86px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
   text-align: center;
   display: inline-block;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .admin-scope .pw-badge.revealed {
-  color: #fff !important;
-  background: rgba(0, 212, 255, 0.06) !important;
-  border-color: rgba(0, 212, 255, 0.35) !important;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
-  letter-spacing: 0.02em;
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .admin-scope .pw-empty {
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--muted);
 }
 
 .admin-scope .pw-toggle-btn {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: rgba(0, 212, 255, 0.55);
-  cursor: pointer;
+  display: grid;
+  place-items: center;
   padding: 0;
-  flex-shrink: 0;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
 .admin-scope .pw-toggle-btn:hover {
-  background: rgba(0, 212, 255, 0.1);
-  border-color: rgba(0, 212, 255, 0.4);
-  color: #00f0ff;
-  transform: scale(1.06);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
-}
-
-.admin-scope .pw-toggle-btn:active {
-  transform: scale(0.94);
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .admin-scope .pw-toggle-btn.active {
-  background: rgba(0, 212, 255, 0.15);
-  border-color: rgba(0, 212, 255, 0.45);
-  color: #00f0ff;
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  color: var(--cobalt-ink);
 }
 
 .admin-scope .action-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 6px;
 }
 
-/* Yükleme / boş */
+/* ── Yükleme / boş ───────────────────────────────────────── */
+
 .admin-scope .loading-state,
 .admin-scope .empty-state {
+  padding: 48px 20px;
   text-align: center;
-  padding: 3.5rem 1.5rem;
-  color: var(--adm-muted);
 }
 
 .admin-scope .loading-spinner {
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 1rem;
-  border: 2px solid rgba(255, 255, 255, 0.08);
-  border-top-color: var(--adm-cyan);
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line);
+  border-top-color: var(--cobalt);
   border-radius: 50%;
-  animation: ap-spin 0.75s linear infinite;
+  animation: admin-spin 0.7s linear infinite;
+}
+
+.admin-scope .loading-state-msg,
+.admin-scope .empty-state-msg {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .admin-scope .empty-state-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1rem;
-  opacity: 0.4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--cobalt);
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
-.admin-scope .empty-state-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-}
-
-@keyframes ap-spin {
+@keyframes admin-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* ── Modallar ── */
+/* ── Modallar ────────────────────────────────────────────── */
+
 .admin-scope .admin-modal.modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-modal);
   align-items: center;
   justify-content: center;
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-  background: rgba(3, 7, 18, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(22, 24, 28, 0.45);
   overflow-y: auto;
 }
 
@@ -750,286 +635,304 @@
 }
 
 .admin-scope .admin-modal .modal {
+  position: relative;
   width: 100%;
-  max-width: 460px;
-  max-height: min(92vh, 720px);
+  max-width: 480px;
+  max-height: min(92svh, 760px);
   overflow-y: auto;
   margin: auto;
-  padding: clamp(1.5rem, 4vw, 2rem);
-  background: linear-gradient(165deg, rgba(14, 22, 48, 0.98) 0%, rgba(6, 11, 22, 0.99) 100%);
-  border: 1px solid var(--adm-border-strong);
-  border-radius: var(--adm-radius-lg);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-  position: relative;
-  animation: ap-modal-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: clamp(22px, 4vw, 28px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: admin-modal-in var(--dur) var(--ease);
 }
 
-.admin-scope .admin-modal .modal::before {
-  content: "";
+.admin-scope .admin-modal-close {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.55), transparent);
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--muted);
 }
 
-@keyframes ap-modal-in {
+.admin-scope .admin-modal-close:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.admin-scope .admin-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes admin-modal-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .admin-scope .admin-modal .modal-title {
-  font-family: var(--adm-display);
-  font-size: 1.35rem;
-  font-weight: 800;
+  margin: 0 0 18px;
+  padding-right: 30px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.03em;
-  margin: 0 0 1.25rem;
-  background: linear-gradient(135deg, #fff 0%, var(--adm-cyan) 60%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .admin-scope .admin-modal .modal-description {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--adm-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 18px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 .admin-scope .admin-modal .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 14px;
 }
 
 .admin-scope .admin-modal label {
   display: block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--adm-muted);
-  margin-bottom: 0.4rem;
-}
-
-.admin-scope .admin-modal .form-group:focus-within label {
-  color: var(--adm-cyan);
 }
 
 .admin-scope .admin-modal input[type="text"],
 .admin-scope .admin-modal input[type="password"],
 .admin-scope .admin-modal input[type="email"] {
   width: 100%;
-  min-height: 46px;
-  padding: 0.6rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--adm-radius-sm);
-  color: #fff;
-  font-family: var(--adm-font);
-  font-size: 0.9rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
 }
 
 .admin-scope .admin-modal input:focus {
-  border-color: rgba(0, 212, 255, 0.45);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-soft);
+  outline: none;
+}
+
+.admin-scope .admin-modal input:disabled {
+  background: var(--paper-2);
+  color: var(--muted);
 }
 
 .admin-scope .admin-modal .field-hint {
-  font-size: 0.72rem;
-  color: var(--adm-subtle);
-  margin-top: 0.35rem;
-  font-style: normal;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
 .admin-scope .checkbox-group {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--adm-radius-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
 }
 
 .admin-scope .checkbox-group:hover {
-  background: rgba(0, 212, 255, 0.06);
-  border-color: rgba(0, 212, 255, 0.2);
+  border-color: var(--line-strong);
 }
 
 .admin-scope .checkbox-group input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.25);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent-fill);
   cursor: pointer;
-  position: relative;
   flex-shrink: 0;
 }
 
-.admin-scope .checkbox-group input[type="checkbox"]:checked {
-  background: var(--adm-grad);
-  border-color: transparent;
-  box-shadow: 0 4px 14px rgba(0, 114, 255, 0.35);
-}
-
-.admin-scope .checkbox-group input[type="checkbox"]:checked::after {
-  content: "✓";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 900;
-}
-
 .admin-scope .checkbox-group label {
-  font-family: var(--adm-font);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
-  color: rgba(226, 232, 240, 0.9);
   margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
 }
 
-.admin-scope .admin-modal #formError.error-message {
-  margin-top: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--adm-radius-sm);
-  font-size: 0.85rem;
+.admin-scope .admin-modal .error-message {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--red-soft);
+  color: var(--red-ink);
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .admin-scope .admin-modal .modal-actions {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 0.65rem;
-  margin-top: 1.25rem;
+  gap: 8px;
+  margin-top: 20px;
 }
 
 .admin-scope .admin-modal .modal-btn {
-  min-height: 46px;
-  border-radius: var(--adm-radius-sm);
-  font-family: var(--adm-font);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
+  min-height: 42px;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .admin-scope .admin-modal .modal-btn.cancel {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--adm-muted);
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
 }
 
 .admin-scope .admin-modal .modal-btn.cancel:hover {
-  background: rgba(248, 113, 113, 0.1);
-  color: #fecaca;
-  border-color: rgba(248, 113, 113, 0.25);
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .admin-scope .admin-modal .modal-btn.confirm {
-  background: var(--adm-grad);
-  color: #fff;
-  box-shadow: 0 6px 22px rgba(0, 114, 255, 0.35);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .admin-scope .admin-modal .modal-btn.confirm:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: var(--accent-fill-hover);
 }
 
-/* Silme onayı — kırmızı vurgu */
-.admin-scope #deleteModal .modal-btn.confirm {
-  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+.admin-scope .admin-modal .modal-btn.danger {
+  background: var(--red-soft);
+  color: var(--red-ink);
 }
 
-/* Toast */
+.admin-scope .admin-modal .modal-btn.danger:hover {
+  border-color: var(--red);
+}
+
+.admin-scope .danger-note {
+  display: block;
+  margin-top: 12px;
+  color: var(--red-ink);
+  font-size: 12.5px;
+}
+
+/* ── Bildirimler ─────────────────────────────────────────── */
+
 .admin-scope .toast-container {
   position: fixed;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  right: max(1.25rem, env(safe-area-inset-right));
-  left: auto;
-  z-index: 10000;
+  top: 16px;
+  right: 16px;
+  z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  max-width: min(420px, calc(100vw - 2rem));
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
 }
 
 .admin-scope .toast {
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--adm-radius-md);
-  font-size: 0.85rem;
-  font-weight: 500;
-  background: rgba(10, 16, 32, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  animation: ap-toast 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes ap-toast {
-  from {
-    opacity: 0;
-    transform: translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--cobalt);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: admin-toast-in var(--dur) var(--ease) both;
+  pointer-events: auto;
 }
 
 .admin-scope .toast.success {
-  border-color: rgba(16, 185, 129, 0.35);
-  background: rgba(16, 185, 129, 0.1);
+  border-left-color: var(--ok);
 }
 
 .admin-scope .toast.error {
-  border-color: rgba(248, 113, 113, 0.35);
-  background: rgba(248, 113, 113, 0.1);
+  border-left-color: var(--red);
 }
 
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  /* Keep columns visible and utilize the horizontal scrollbar if needed */
+.admin-scope .toast.warning {
+  border-left-color: var(--warn);
 }
+
+.admin-scope .toast.info {
+  border-left-color: var(--cobalt);
+}
+
+.admin-scope .toast-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.admin-scope .toast-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.admin-scope .toast > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Duyarlı ─────────────────────────────────────────────── */
 
 @media (max-width: 900px) {
-  .admin-scope .stats-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-scope .stat-card {
-    flex-direction: row;
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 768px) {
   .admin-scope .admin-header {
+    align-items: flex-start;
     flex-direction: column;
-    align-items: stretch;
   }
 
   .admin-scope .admin-actions {
@@ -1038,7 +941,12 @@
 
   .admin-scope .admin-actions .btn {
     flex: 1;
-    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-scope .stats-bar {
+    grid-template-columns: 1fr;
   }
 
   .admin-scope .data-toolbar {
@@ -1046,14 +954,15 @@
     align-items: stretch;
   }
 
-  .admin-scope .table-controls {
+  .admin-scope .table-controls,
+  .admin-scope .controls-left {
     width: 100%;
   }
 
   .admin-scope .controls-left {
-    width: 100%;
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
   }
 
   .admin-scope .filter-group {
@@ -1063,6 +972,10 @@
 
   .admin-scope .filter-group select {
     flex: 1;
+    min-width: 0;
+  }
+
+  .admin-scope .users-table {
     min-width: 0;
   }
 
@@ -1076,68 +989,64 @@
   .admin-scope .users-table td {
     display: block;
     width: 100%;
-    min-width: 0 !important;
-  }
-
-  .admin-scope .users-table {
     min-width: 0;
   }
 
   .admin-scope .users-table tr {
-    margin-bottom: 0.65rem;
-    padding: 0;
-    border: 1px solid var(--adm-border);
-    border-radius: var(--adm-radius-md);
+    margin: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
     overflow: hidden;
-    background: rgba(6, 11, 24, 0.5);
   }
 
   .admin-scope .users-table tbody tr:hover td {
-    background: transparent !important;
+    background: transparent;
   }
 
   .admin-scope .users-table tbody tr:hover {
-    border-color: var(--adm-border-strong);
+    border-color: var(--line-strong);
   }
 
   .admin-scope .users-table td {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.55rem 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .admin-scope .users-table td:last-child {
-    border-bottom: none;
-    justify-content: flex-end;
-    padding: 0.65rem 1rem;
-    background: rgba(0, 0, 0, 0.2);
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
   }
 
   .admin-scope .users-table td[data-label]::before {
     content: attr(data-label);
-    font-family: var(--adm-mono);
-    font-size: 0.55rem;
-    color: var(--adm-cyan-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     flex-shrink: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .admin-scope .users-table td:first-child {
+    padding: 12px 14px;
+    background: var(--paper-2);
+  }
+
+  .admin-scope .users-table td:first-child::before {
+    display: none;
+  }
+
+  .admin-scope .users-table td:last-child {
+    justify-content: flex-end;
+    padding: 10px 14px;
+    border-bottom: none;
   }
 
   .admin-scope .users-table td:last-child::before {
     display: none;
   }
 
-  .admin-scope .users-table td:first-child {
-    padding: 0.85rem 1rem;
-    background: rgba(0, 212, 255, 0.04);
-    border-bottom: 1px solid var(--adm-border);
-  }
-
-  .admin-scope .users-table td:first-child::before {
-    display: none;
+  .admin-scope .action-buttons {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .admin-scope .admin-modal.modal-overlay {
@@ -1147,65 +1056,74 @@
 
   .admin-scope .admin-modal .modal {
     max-width: 100%;
-    border-radius: var(--adm-radius-lg) var(--adm-radius-lg) 0 0;
-    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  }
-
-  .admin-scope .admin-modal .modal-actions {
-    grid-template-columns: 1fr 1fr;
+    max-height: 92svh;
+    margin: 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    border-bottom: none;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
   }
 
   .admin-scope .toast-container {
-    left: max(0.75rem, env(safe-area-inset-left));
-    right: max(0.75rem, env(safe-area-inset-right));
-    max-width: none;
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .admin-scope .admin-container {
-    padding: 0.65rem;
+    padding: 12px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  .admin-scope .stats-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .admin-scope .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 12px 11px;
+  }
+
+  .admin-scope .stat-icon {
+    display: none;
+  }
+
+  .admin-scope .stat-value {
+    font-size: 22px;
+  }
+
+  .admin-scope .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
   }
 
   .admin-scope .admin-logo-badge {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    font-size: 22px;
   }
 
   .admin-scope .admin-subtitle-tag {
     display: none;
   }
 
-  .admin-scope .stats-bar {
-    gap: 0.5rem;
-  }
-
-  .admin-scope .stat-card {
-    padding: 0.85rem 1rem;
-  }
-
-  .admin-scope .stat-icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  .admin-scope .controls-label {
-    display: none;
-  }
-
-  .admin-scope .filter-group label {
-    display: none;
-  }
-
   .admin-scope .admin-actions {
-    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .admin-scope .admin-actions .btn {
-    width: 100%;
+    padding: 0 10px;
+    font-size: 12px;
   }
 
-  .admin-scope .btn svg {
+  .admin-scope .controls-label {
     display: none;
   }
 
@@ -1220,29 +1138,4 @@
   .admin-scope .toast {
     animation: none !important;
   }
-}
-
-/* Gemini API Anahtarları Ek Durum Rozetleri */
-.admin-scope .badge-ready {
-  background: rgba(59, 130, 246, 0.12) !important;
-  color: #60a5fa !important;
-  border: 1px solid rgba(59, 130, 246, 0.28) !important;
-}
-
-.admin-scope .badge-quota-exceeded {
-  background: rgba(245, 158, 11, 0.12) !important;
-  color: #fbbf24 !important;
-  border: 1px solid rgba(245, 158, 11, 0.28) !important;
-}
-
-.admin-scope .badge-invalid {
-  background: rgba(239, 68, 68, 0.12) !important;
-  color: #f87171 !important;
-  border: 1px solid rgba(239, 68, 68, 0.28) !important;
-}
-
-.admin-scope .badge-error {
-  background: rgba(220, 38, 38, 0.12) !important;
-  color: #f87171 !important;
-  border: 1px solid rgba(220, 38, 38, 0.28) !important;
 }

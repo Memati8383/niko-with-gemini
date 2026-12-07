@@ -1680,6 +1680,12 @@ async def style_css():
     return FileResponse(os.path.join(BASE_DIR, "static/style.css"), media_type="text/css")
 
 
+@app.get("/tokens.css")
+async def tokens_css():
+    """Tasarım token dosyasını sun"""
+    return FileResponse(os.path.join(BASE_DIR, "static/tokens.css"), media_type="text/css")
+
+
 @app.get("/auth.css")
 async def auth_css():
     return FileResponse(os.path.join(BASE_DIR, "static/auth.css"), media_type="text/css")

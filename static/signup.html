@@ -3,27 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#030712">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#f2f2ed">
+    <meta name="color-scheme" content="light dark">
     <title>Niko AI — Kayıt Ol</title>
+    <meta name="description" content="Niko AI'da hesap oluşturun; Gemini destekli Türkçe yapay zeka asistanıyla sohbet edin.">
     <link rel="icon" type="image/png" href="/niko-icon.png">
     <link rel="apple-touch-icon" href="/niko-icon.png">
-    <link rel="stylesheet" href="/auth.css?v=6">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved === 'dark' || saved === 'light'
+                    ? saved
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="/tokens.css?v=2">
+    <link rel="stylesheet" href="/auth.css?v=7">
 </head>
 <body>
     <a class="auth-skip" href="#username">Forma atla</a>
-    <div class="bg-mesh" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="auth-page">
+        <aside class="auth-intro" aria-hidden="true">
+            <div class="auth-intro-brand">
+                <span class="brand-mark">N</span>
+                <span class="brand-name">Niko AI</span>
+            </div>
+            <div class="auth-intro-copy">
+                <p class="auth-kicker">Mürekkep &amp; Kâğıt</p>
+                <h2>Düşünmek için sessiz bir sayfa.</h2>
+                <p>Türkçe sorularınıza sakin, okunabilir yanıtlar. Kod, araştırma ve günlük işler tek yerde.</p>
+            </div>
+            <p class="auth-intro-foot">Gemini destekli · Web araması · Türkçe öncelikli</p>
+        </aside>
+
         <main class="auth-main">
             <div class="auth-container">
                 <div class="auth-card">
                     <header class="auth-header">
-                        <div class="logo-container">
-                            <div class="logo-glow-ring"></div>
-                            <img src="/niko-icon.png" alt="Niko AI" class="logo-mark-img" width="60" height="60" decoding="async">
-                        </div>
+                        <div class="auth-mark" aria-hidden="true">N</div>
                         <h1 class="auth-logo">Hesap oluştur</h1>
                         <p class="auth-subtitle">Bilgilerinizi girip hemen sohbete katılın</p>
                     </header>
@@ -46,7 +72,7 @@
                         <div class="form-group">
                             <label for="username">Kullanıcı adı</label>
                             <div class="input-wrapper">
-                                <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <svg class="input-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                                 </svg>
                                 <input
@@ -69,7 +95,7 @@
                             <div class="form-group">
                                 <label for="password">Şifre</label>
                                 <div class="input-wrapper">
-                                    <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <svg class="input-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                                     </svg>
                                     <input
@@ -96,7 +122,7 @@
                             <div class="form-group">
                                 <label for="confirmPassword">Şifre tekrar</label>
                                 <div class="input-wrapper">
-                                    <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <svg class="input-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                                     </svg>
                                     <input
@@ -118,7 +144,7 @@
                                 <span class="optional-badge">Opsiyonel</span>
                             </label>
                             <div class="input-wrapper">
-                                <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <svg class="input-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                                 </svg>
                                 <input
@@ -138,7 +164,7 @@
                                 <span class="optional-badge">Opsiyonel</span>
                             </label>
                             <div class="input-wrapper">
-                                <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <svg class="input-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
                                 <input

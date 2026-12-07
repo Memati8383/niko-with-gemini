@@ -3,27 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#030712">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#f2f2ed">
+    <meta name="color-scheme" content="light dark">
     <title>Niko AI — E-posta Doğrulama</title>
+    <meta name="description" content="Niko AI e-posta doğrulama adımı; 6 haneli kod ile hesabınızı etkinleştirin.">
     <link rel="icon" type="image/png" href="/niko-icon.png">
     <link rel="apple-touch-icon" href="/niko-icon.png">
-    <link rel="stylesheet" href="/auth.css?v=6">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved === 'dark' || saved === 'light'
+                    ? saved
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+    <link rel="stylesheet" href="/tokens.css?v=2">
+    <link rel="stylesheet" href="/auth.css?v=7">
 </head>
 <body>
     <a class="auth-skip" href="#verifyForm">Forma atla</a>
-    <div class="bg-mesh" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="auth-page">
+        <aside class="auth-intro" aria-hidden="true">
+            <div class="auth-intro-brand">
+                <span class="brand-mark">N</span>
+                <span class="brand-name">Niko AI</span>
+            </div>
+            <div class="auth-intro-copy">
+                <p class="auth-kicker">Son adım</p>
+                <h2>E-postanızı doğrulayın.</h2>
+                <p>Kodu girin, hesabınız hazır olsun. Doğrulama yalnızca bir kez gerekir.</p>
+            </div>
+            <p class="auth-intro-foot">Kod 10 dakika geçerlidir · Gelen kutunuzu kontrol edin</p>
+        </aside>
+
         <main class="auth-main">
             <div class="auth-container">
                 <div class="auth-card">
                     <header class="auth-header">
-                        <div class="logo-container">
-                            <div class="logo-glow-ring"></div>
-                            <img src="/niko-icon.png" alt="Niko AI" class="logo-mark-img" width="60" height="60" decoding="async">
-                        </div>
+                        <div class="auth-mark" aria-hidden="true">N</div>
                         <h1 class="auth-logo">Kodu girin</h1>
                         <p class="auth-subtitle">E-postanızdaki 6 haneli kodu aşağıya girin</p>
                     </header>
@@ -34,12 +60,12 @@
 
                     <form id="verifyForm" class="auth-form" novalidate>
                         <div class="code-wrapper">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required autofocus aria-label="Kod 1. hane">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required aria-label="Kod 2. hane">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required aria-label="Kod 3. hane">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required aria-label="Kod 4. hane">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required aria-label="Kod 5. hane">
-                            <input type="text" class="code-input-control" inputmode="numeric" maxlength="1" pattern="\d" required aria-label="Kod 6. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required autocomplete="one-time-code" autofocus aria-label="Kod 1. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required aria-label="Kod 2. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required aria-label="Kod 3. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required aria-label="Kod 4. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required aria-label="Kod 5. hane">
+                            <input type="text" class="code-input-control" inputmode="numeric" pattern="[0-9]" required aria-label="Kod 6. hane">
                         </div>
 
                         <div id="errorMessage" class="error-message" style="display:none;">
@@ -84,9 +110,25 @@
 
         inputs.forEach((input, idx) => {
             input.addEventListener('input', (e) => {
-                const val = e.target.value.replace(/\D/g, '');
-                e.target.value = val;
-                if (val) {
+                const digits = e.target.value.replace(/\D/g, '');
+
+                // Yapıştırılan kod kutulara dağıtılır; tarayıcının kendi
+                // yapıştırma davranışı engellenmez.
+                if (digits.length > 1) {
+                    const start = digits.length === inputs.length ? 0 : idx;
+                    const part = digits.slice(0, inputs.length - start);
+                    part.split('').forEach((char, i) => {
+                        inputs[start + i].value = char;
+                        inputs[start + i].classList.add('filled');
+                    });
+                    const last = Math.min(start + part.length, inputs.length - 1);
+                    inputs[last].focus();
+                    if ([...inputs].every(i => i.value)) submitForm();
+                    return;
+                }
+
+                e.target.value = digits;
+                if (digits) {
                     input.classList.add('filled');
                     if (idx < inputs.length - 1) inputs[idx + 1].focus();
                 } else {
@@ -105,19 +147,6 @@
                 }
                 if (e.key === 'ArrowLeft' && idx > 0) inputs[idx - 1].focus();
                 if (e.key === 'ArrowRight' && idx < inputs.length - 1) inputs[idx + 1].focus();
-            });
-
-            input.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const text = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
-                if (text.length === 6) {
-                    text.split('').forEach((char, i) => {
-                        inputs[i].value = char;
-                        inputs[i].classList.add('filled');
-                    });
-                    inputs[5].focus();
-                    setTimeout(submitForm, 80);
-                }
             });
 
             input.addEventListener('focus', () => {

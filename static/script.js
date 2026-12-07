@@ -390,9 +390,23 @@ function updateConnectionStatus(connected) {
 function showToast(message, type = 'info', duration = 3000) {
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    
-    toast.innerHTML = `<span class="toast-icon" aria-hidden="true"><img src="${NIKO_ICON_URL}" alt="" width="22" height="22" decoding="async"></span><span>${message}</span>`;
-    
+
+    const iconPaths = {
+        success: '<path d="m4.5 12.5 4.5 4.5L19.5 6.5"/>',
+        error: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 8.5 7 7m0-7-7 7"/>',
+        warning: '<path d="M12 4.5 2.8 20h18.4L12 4.5Z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/>',
+        info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8h.01"/>',
+    };
+
+    const icon = document.createElement('span');
+    icon.className = 'toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconPaths[type] || iconPaths.info}</svg>`;
+
+    const text = document.createElement('span');
+    text.textContent = message;
+
+    toast.append(icon, text);
     elements.toastContainer.appendChild(toast);
     
     // Remove toast after duration
@@ -431,7 +445,28 @@ function showConfirmModal(title, description, icon = '') {
         }
 
         elements.confirmModal.classList.add('active');
-        
+
+        const focusables = [elements.confirmCancelBtn, elements.confirmOkBtn];
+        const previouslyFocused = document.activeElement;
+
+        const handleKeydown = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                handleCancel();
+                return;
+            }
+            if (e.key !== 'Tab') return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+
         const handleConfirm = () => {
             cleanup();
             resolve(true);
@@ -445,12 +480,20 @@ function showConfirmModal(title, description, icon = '') {
         const cleanup = () => {
             elements.confirmModal.classList.remove('active');
             elements.confirmIcon.innerHTML = '';
+            document.removeEventListener('keydown', handleKeydown);
             elements.confirmOkBtn.removeEventListener('click', handleConfirm);
             elements.confirmCancelBtn.removeEventListener('click', handleCancel);
+            if (previouslyFocused && previouslyFocused.focus) previouslyFocused.focus();
         };
         
         elements.confirmOkBtn.addEventListener('click', handleConfirm);
         elements.confirmCancelBtn.addEventListener('click', handleCancel);
+        document.addEventListener('keydown', handleKeydown);
+        setTimeout(() => {
+            if (elements.confirmModal.classList.contains('active')) {
+                elements.confirmCancelBtn.focus();
+            }
+        }, 50);
     });
 }
 
@@ -607,7 +650,7 @@ function setupEventListeners() {
     
     elements.confirmModal.addEventListener('click', (e) => {
         if (e.target === elements.confirmModal) {
-            elements.confirmModal.classList.remove('active');
+            elements.confirmCancelBtn.click();
         }
     });
     
@@ -817,8 +860,8 @@ function appendMessage(role, content) {
     messageDiv.dataset.content = content;
     
     let avatar = role === 'user'
-        ? '👤'
-        : `<img src="${NIKO_ICON_URL}" alt="" class="message-avatar-app-icon" width="32" height="32" decoding="async">`;
+        ? (state.username ? state.username.charAt(0).toUpperCase() : 'K')
+        : 'N';
     if (role === 'user' && state.profileImage) {
         avatar = `<img src="${state.profileImage}" alt="${state.username}">`;
     }
@@ -827,7 +870,12 @@ function appendMessage(role, content) {
         <div class="message-avatar-col">
             <div class="message-avatar">${avatar}</div>
             <div class="message-actions">
-                <button class="message-action-btn copy-btn" title="Kopyala">📋</button>
+                <button class="message-action-btn copy-btn" title="Kopyala" aria-label="Mesajı kopyala">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="11" height="11" rx="2"/>
+                        <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+                    </svg>
+                </button>
             </div>
         </div>
         <div class="message-content">
@@ -857,7 +905,7 @@ function appendMessage(role, content) {
 
         // İkon → ✓ dönüşümü
         const original = copyBtn.innerHTML;
-        copyBtn.innerHTML = '✓';
+        copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
         copyBtn.classList.add('copied');
         setTimeout(() => {
             copyBtn.innerHTML = original;
@@ -904,66 +952,141 @@ async function copyToClipboard(text) {
  * @returns {string} HTML content
  */
 function parseMarkdown(content) {
-    // Store code blocks temporarily to prevent escaping
+    // 1. Fenced code blocks are pulled out first so that inline formatting
+    //    never touches them; they come back as block-level placeholders.
     const codeBlocks = [];
-    let processedContent = content;
-    
-    // Extract code blocks first (```code```)
-    processedContent = processedContent.replace(/```(\w*)\n([\s\S]*?)```/g, (match, lang, code) => {
+    const withTokens = content.replace(/```([\w+-]*)[ \t]*\r?\n([\s\S]*?)(?:```|$)/g, (match, lang, code) => {
         const index = codeBlocks.length;
-        const trimmedCode = code.trim();
-        const language = lang || 'plaintext';
-        codeBlocks.push({ code: trimmedCode, language });
-        return `__CODE_BLOCK_${index}__`;
+        codeBlocks.push({
+            code: code.replace(/\s+$/, ''),
+            language: lang || 'plaintext'
+        });
+        return `\u0000CB${index}\u0000`;
     });
-    
-    // Escape HTML for the rest
-    let html = escapeHtml(processedContent);
-    
-    // Restore code blocks with syntax highlighting
-    codeBlocks.forEach((block, index) => {
-        const escapedCode = escapeHtml(block.code);
-        const highlightedCode = highlightCode(escapedCode, block.language);
-        const codeBlockHtml = `<pre class="code-block" data-language="${block.language}"><div class="code-block-header"><span class="code-lang">${block.language || 'kod'}</span><button class="code-copy-btn" data-code="${encodeURIComponent(block.code)}" title="Kodu Kopyala"> 📋</button></div><code class="language-${block.language}">${highlightedCode}</code></pre>`;
-        html = html.replace(`__CODE_BLOCK_${index}__`, codeBlockHtml);
+
+    // 2. Escape everything, then apply inline formatting.
+    let html = escapeHtml(withTokens);
+
+    // Inline code is protected before bold/italic so its content stays literal.
+    const inlineCode = [];
+    html = html.replace(/`([^`\n]+)`/g, (match, code) => {
+        const index = inlineCode.length;
+        inlineCode.push(code);
+        return `\u0000IC${index}\u0000`;
     });
-    
-    // Inline code (`code`)
-    html = html.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
-    
-    // Bold (**text**)
-    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    
-    // Italic (*text*)
-    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    
-    // Headers
-    html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-    html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-    html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-    
-    // Lists
-    html = html.replace(/^\* (.+)$/gm, '<li>$1</li>');
-    html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-    html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
-    
-    // Wrap consecutive list items
-    html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
-    
-    // Links [text](url)
-    html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    
-    // Blockquotes
-    html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
-    
-    // Line breaks
-    html = html.replace(/\n/g, '<br>');
-    
-    // Clean up multiple <br> tags
-    html = html.replace(/(<br>){3,}/g, '<br><br>');
-    
-    return html;
+
+    // Links: only safe schemes are turned into anchors.
+    html = html.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (match, label, url) => {
+        const safeUrl = /^(https?:\/\/|mailto:|\/|#)/i.test(url) ? url : '#';
+        return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+
+    inlineCode.forEach((code, index) => {
+        html = html.replace(`\u0000IC${index}\u0000`, `<code class="inline-code">${code}</code>`);
+    });
+
+    // 3. Assemble block-level HTML line by line. This keeps <br> out of
+    //    headings, lists and code blocks, which avoids uneven spacing.
+    const lines = html.split(/\r?\n/);
+    const out = [];
+    let paragraph = [];
+    let list = null; // { tag: 'ul' | 'ol', items: [] }
+    let quote = [];
+
+    const flushParagraph = () => {
+        if (paragraph.length) {
+            out.push(`<p>${paragraph.join('<br>')}</p>`);
+            paragraph = [];
+        }
+    };
+    const flushList = () => {
+        if (list && list.items.length) {
+            out.push(`<${list.tag}>${list.items.map((item) => `<li>${item}</li>`).join('')}</${list.tag}>`);
+        }
+        list = null;
+    };
+    const flushQuote = () => {
+        if (quote.length) {
+            out.push(`<blockquote>${quote.join('<br>')}</blockquote>`);
+            quote = [];
+        }
+    };
+    const flushAll = () => {
+        flushParagraph();
+        flushList();
+        flushQuote();
+    };
+
+    lines.forEach((rawLine) => {
+        const line = rawLine.trim();
+        const codeMatch = line.match(/^\u0000CB(\d+)\u0000$/);
+
+        if (codeMatch) {
+            flushAll();
+            const block = codeBlocks[Number(codeMatch[1])];
+            if (block) {
+                const language = block.language;
+                const highlighted = highlightCode(escapeHtml(block.code), language);
+                out.push(
+                    `<pre class="code-block" data-language="${language}" tabindex="0" aria-label="Kod bloğu">` +
+                        `<div class="code-block-header"><span class="code-lang">${language || 'kod'}</span>` +
+                        `<button class="code-copy-btn" data-code="${encodeURIComponent(block.code)}" title="Kodu Kopyala" aria-label="Kodu kopyala">` +
+                        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Kopyala</span>` +
+                        `</button></div>` +
+                        `<code class="language-${language}">${highlighted}</code>` +
+                    `</pre>`
+                );
+            }
+            return;
+        }
+
+        if (!line) {
+            flushAll();
+            return;
+        }
+
+        const heading = line.match(/^(#{1,3})\s+(.+)$/);
+        if (heading) {
+            flushAll();
+            const level = heading[1].length;
+            out.push(`<h${level}>${heading[2]}</h${level}>`);
+            return;
+        }
+
+        const quoteMatch = line.match(/^&gt;\s?(.*)$/);
+        if (quoteMatch) {
+            flushParagraph();
+            flushList();
+            quote.push(quoteMatch[1]);
+            return;
+        }
+
+        const ordered = line.match(/^\d+\.\s+(.+)$/);
+        const unordered = line.match(/^[*+-]\s+(.+)$/);
+        if (ordered || unordered) {
+            flushParagraph();
+            flushQuote();
+            const tag = ordered ? 'ol' : 'ul';
+            if (!list || list.tag !== tag) {
+                flushList();
+                list = { tag, items: [] };
+            }
+            list.items.push((ordered || unordered)[1]);
+            return;
+        }
+
+        flushList();
+        flushQuote();
+        paragraph.push(line);
+    });
+
+    flushAll();
+    return out.join('');
 }
+
 
 /**
  * Highlight code using Prism.js if available
@@ -1183,8 +1306,12 @@ function renderHistory(sessions) {
         <div class="history-item ${session.id === state.currentSessionId ? 'active' : ''}" data-session-id="${session.id}">
             <span class="history-item-title" title="${escapeHtml(session.title)}">${escapeHtml(session.title)}</span>
             <div class="history-item-actions">
-                <button class="history-action-btn export-btn" title="Dışa Aktar" data-session-id="${session.id}">📥</button>
-                <button class="history-action-btn delete-btn" title="Sil" data-session-id="${session.id}">🗑️</button>
+                <button class="history-action-btn export-btn" title="Dışa Aktar" aria-label="Sohbeti dışa aktar" data-session-id="${session.id}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                </button>
+                <button class="history-action-btn delete-btn" title="Sil" aria-label="Sohbeti sil" data-session-id="${session.id}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>
+                </button>
             </div>
         </div>
     `).join('');
@@ -1399,6 +1526,17 @@ async function exportHistoryItem(sessionId) {
 // ============================================================================
 
 /**
+ * Build a monogram avatar (data URL) for users without a profile photo
+ * @param {string} initial - Single letter shown in the avatar
+ * @returns {string} Data URL
+ */
+function monogramAvatar(initial) {
+    const letter = /^[\p{L}\p{N}]$/u.test(initial) ? initial : 'N';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><rect width="140" height="140" fill="#e4e8f8"/><text x="70" y="74" text-anchor="middle" dominant-baseline="middle" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-size="60" font-weight="700" fill="#2145d8">${letter}</text></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+/**
  * Load user profile from the server
  */
 async function loadUserProfile() {
@@ -1433,6 +1571,7 @@ async function loadUserProfile() {
             const initial = profile.username.charAt(0).toUpperCase();
             elements.userAvatar.innerHTML = initial;
             elements.userAvatar.title = profile.username;
+            elements.profilePicPreview.src = monogramAvatar(initial);
         }
         
         // Update profile form
@@ -1563,12 +1702,22 @@ async function deleteAccount() {
     }
 }
 
+let profileReturnFocus = null;
+
 /**
  * Open profile modal
  */
 function openProfileModal() {
     hideProfileMessages();
+    profileReturnFocus = document.activeElement;
     elements.profileModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleProfileKeydown);
+    setTimeout(() => {
+        if (elements.closeProfileBtn && elements.profileModal.classList.contains('active')) {
+            elements.closeProfileBtn.focus();
+        }
+    }, 50);
 }
 
 /**
@@ -1576,6 +1725,34 @@ function openProfileModal() {
  */
 function closeProfileModal() {
     elements.profileModal.classList.remove('active');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', handleProfileKeydown);
+    if (profileReturnFocus && profileReturnFocus.focus) profileReturnFocus.focus();
+}
+
+function handleProfileKeydown(e) {
+    if (e.key === 'Escape') {
+        e.preventDefault();
+        closeProfileModal();
+        return;
+    }
+    if (e.key !== 'Tab') return;
+
+    const nodes = elements.profileModal.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const list = Array.prototype.filter.call(nodes, (el) => el.offsetParent !== null);
+    if (!list.length) return;
+
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
 }
 
 // Social Media FAB Logic (Draggable + Animated)
